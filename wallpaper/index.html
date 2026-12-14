@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetroDesk Monochrome — Yafi & Tiara</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="pegboard-wall">
+    <!-- Left Shortcut Dock -->
+    <aside class="shortcut-dock">
+      <div class="dock-tag">Shortcuts</div>
+    </aside>
+
+    <!-- Floating Date, Time & Theme Pills -->
+    <div class="floating-clock">
+      <div class="date-pill" id="clockDate">Senin, 30 November</div>
+      <div class="time-pill" id="clockTime">00:00</div>
+      <button class="pill-btn" id="themeToggleBtn" title="Ganti Tema Sage / Monokrom">Tema: Sage</button>
+    </div>
+
+    <!-- Top Minimalist Monochrome Wall Shelf Props -->
+    <div class="top-shelf-wrap">
+      <svg class="top-shelf-svg" viewBox="0 0 390 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M44 58 C36 42, 42 30, 52 38 C54 24, 66 26, 62 42 C72 34, 78 46, 68 58 Z" fill="#dcdad3" stroke="#181818" stroke-width="2.2"/>
+        <path d="M42 58 H70 L66 84 H46 Z" fill="#faf9f6" stroke="#181818" stroke-width="2.2"/>
+        <rect x="110" y="54" width="32" height="30" rx="4" fill="#faf9f6" stroke="#181818" stroke-width="2.2"/>
+        <path d="M142 61 H149 C153 61, 153 75, 149 75 H142" stroke="#181818" stroke-width="2.2"/>
+        <circle cx="122" cy="67" r="1.5" fill="#181818"/><circle cx="130" cy="67" r="1.5" fill="#181818"/>
+        <path d="M123 72 Q126 75 129 72" stroke="#181818" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="182" y="52" width="46" height="32" rx="5" fill="#1e1e1e" stroke="#181818" stroke-width="2.2"/>
+        <rect x="192" y="46" width="16" height="6" rx="2" fill="#faf9f6" stroke="#181818" stroke-width="2"/>
+        <circle cx="205" cy="68" r="9" fill="#faf9f6" stroke="#181818" stroke-width="2"/>
+        <circle cx="205" cy="68" r="4" fill="#1e1e1e"/>
+        <rect x="262" y="72" width="84" height="12" rx="2" fill="#faf9f6" stroke="#181818" stroke-width="2.2"/>
+        <rect x="268" y="60" width="76" height="12" rx="2" fill="#d5d2cb" stroke="#181818" stroke-width="2.2"/>
+        <rect x="274" y="48" width="66" height="12" rx="2" fill="#1e1e1e" stroke="#181818" stroke-width="2.2"/>
+        <rect x="8" y="84" width="374" height="12" rx="4" fill="#c7c4bc" stroke="#181818" stroke-width="2.4"/>
+      </svg>
+    </div>
+
+    <!-- 1. Clipboard To-Do List -->
+    <section class="clipboard-widget">
+      <div class="clipboard-clip"></div>
+      <div class="clipboard-paper">
+        <div class="widget-head">
+          <div class="widget-title">to-do hari ini</div>
+          <div class="todo-head-actions">
+            <button class="pill-btn todo-scroll-btn" id="todoScrollUp" title="Scroll ke atas">▲</button>
+            <button class="pill-btn todo-scroll-btn" id="todoScrollDown" title="Scroll ke bawah">▼</button>
+            <span class="pill-btn" id="todoCounter">0 / 0</span>
+          </div>
+        </div>
+        <div class="todo-list" id="todoList"></div>
+        <div class="todo-input-row">
+          <input type="text" id="todoInput" class="retro-input" placeholder="tambah tugas + Enter..." />
+          <button class="pill-btn dark" id="todoAddBtn">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Polaroid Couple Frame (with B&W / Color toggle) -->
+    <section class="polaroid-widget">
+      <div class="polaroid-tape"></div>
+      <div class="polaroid-img-wrap">
+        <img src="couple-retro.jpg" alt="Yafi & Tiara" id="couplePhoto" class="mono" />
+      </div>
+      <div class="polaroid-caption">
+        <span>Yafi &amp; Tiara</span>
+        <button class="pill-btn" id="photoToneBtn" title="Ganti B&W / Warna">B&amp;W</button>
+      </div>
+    </section>
+
+    <!-- 3. Wall Calendar + Google Agenda -->
+    <section class="calendar-widget">
+      <div class="cal-top-bar">
+        <div class="widget-title" id="calMonthTitle">November 2026</div>
+        <button class="pill-btn" id="calReloadBtn">Sync</button>
+      </div>
+      <div class="cal-body">
+        <div class="cal-grid-head">
+          <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="agenda-box" id="agendaBox"></div>
+      </div>
+    </section>
+
+    <!-- 4. Retro Radio Pomodoro ("fokus fm") -->
+    <section class="radio-widget">
+      <div class="radio-top">
+        <div class="radio-brand">fokus fm</div>
+        <span class="pill-btn" id="pomoSessionBadge">Sesi #1</span>
+      </div>
+      <div class="radio-screen">
+        <div class="pomo-mode-label" id="pomoModeLabel">FOKUS</div>
+        <div class="pomo-time" id="pomoTime">25:00</div>
+      </div>
+      <div class="pomo-tabs">
+        <button class="pomo-tab active" data-mode="focus">fokus 25m</button>
+        <button class="pomo-tab" data-mode="short">rehat 5m</button>
+        <button class="pomo-tab" data-mode="long">rehat+ 15m</button>
+      </div>
+      <div class="radio-controls">
+        <div class="speaker-dots">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="pill-btn" id="pomoStartBtn">Mulai</button>
+          <button class="pill-btn" id="pomoResetBtn">Reset</button>
+          <button class="pill-btn" id="pomoSkipBtn">Skip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Organic Quote Card + Progress Card -->
+    <div class="quote-card">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <circle cx="21" cy="21" r="17" stroke="#181818" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="21" cy="21" r="6" fill="#181818"/>
+      </svg>
+      <div class="q-main">pelan-pelan</div>
+      <div class="q-sub">asal jalan terus</div>
+    </div>
+
+    <div class="progress-card">
+      <div class="widget-title" style="margin-bottom:4px;">progress</div>
+      <div class="stat-line"><span>sesi fokus</span><span id="statSessions">0</span></div>
+      <div class="stat-line"><span>menit fokus</span><span id="statMinutes">0 mnt</span></div>
+      <div class="stat-line"><span>tugas beres</span><span id="statTasks">0</span></div>
+    </div>
+
+    <!-- 6. Free-Floating Sticky Notes directly on Pegboard -->
+    <div class="sticky-layer" id="stickyCanvas"></div>
+    <div class="bottom-actions">
+      <button class="pill-btn" id="addStickyBtn">+ sticky</button>
+      <button class="pill-btn" id="backupBtn" title="Backup To-Do, Sticky &amp; Jurnal ke JSON">Backup</button>
+      <button class="pill-btn" id="restoreBtn" title="Restore data dari file JSON">Restore</button>
+      <input type="file" id="restoreFileInput" accept=".json" hidden />
+    </div>
+
+    <!-- 7. Journal Book sitting on bottom-right shelf -->
+    <button class="journal-book-btn" id="openJournalBtn">
+      <div class="journal-label-box">jurnal</div>
+      <div class="journal-sub">buka catatan</div>
+    </button>
+
+    <!-- 8. Right Wall Shelf ("Ambalan Ciwa") -->
+    <div class="cat-shelf-wrap" id="catShelfWrap">
+      <div class="cat-shelf-props">
+        <div class="cat-cushion" id="catCushion" title="Tempat tidur Ciwa">
+          <div class="cat-cushion-stitch"></div>
+        </div>
+        <button class="cat-yarn-btn" id="catYarnBtn" title="Klik bola benang untuk main sama Ciwa!">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="13" fill="#faf9f6" stroke="#181818" stroke-width="2.2"/>
+            <path d="M9 13 Q18 8 27 14" stroke="#181818" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M7 19 Q18 14 29 20" stroke="#181818" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10 25 Q18 21 26 26" stroke="#181818" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M14 7 Q19 18 13 29" stroke="#181818" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M22 7 Q17 18 23 29" stroke="#181818" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M28 24 Q33 27 31 32" stroke="#181818" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cat-shelf-plank" id="catShelfPlank">
+        <span class="cat-shelf-tag">ciwa 🐾</span>
+      </div>
+      <div class="cat-shelf-brackets">
+        <div class="shelf-bracket"></div>
+        <div class="shelf-bracket"></div>
+      </div>
+    </div>
+
+    <!-- 9. Ciwa: Long-Hair Black & White Cat -->
+    <div class="cat-actor" id="catActor" title="Klik Ciwa untuk elus!">
+      <div class="cat-bubble" id="catBubble">meooow~ ♥</div>
+      <div class="cat-particles" id="catParticles"></div>
+      <div class="cat-flip" id="catFlip">
+        <svg class="cat-svg" id="catSvg" viewBox="0 0 116 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Fluffy Long-Hair Plume Tail -->
+          <g class="cat-tail-group" id="catTailGroup">
+            <path d="M28 56 C14 54, 7 42, 11 30 C13 24, 18 21, 22 25 C20 30, 21 35, 25 38 C21 43, 24 49, 31 52 Z"
+                  fill="#1b1b1b" stroke="#181818" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Tail fur tufts -->
+            <path d="M11 35 L7 33 M10 42 L6 43 M14 49 L10 52" stroke="#181818" stroke-width="1.9" stroke-linecap="round"/>
+            <!-- Fluffy white tail tip -->
+            <path d="M12 29 C12 22, 19 18, 24 23 C22 27, 19 30, 14 31 Z"
+                  fill="#faf9f6" stroke="#181818" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Back Leg (Far) -->
+          <g class="cat-leg cat-leg-back-far">
+            <path d="M41 61 L39 75 C38 78, 41 80, 45 79 L47 77 L47 63 Z" fill="#141414" stroke="#181818" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M39 72 C39 76, 41 79, 45 79 C47 78, 47 75, 46 72 Z" fill="#e6e4de" stroke="#181818" stroke-width="1.7"/>
+          </g>
+
+          <!-- Back Leg (Near, white socks) -->
+          <g class="cat-leg cat-leg-back-near">
+            <path d="M34 61 L31 76 C30 79, 33 81, 37 80 L40 78 L41 63 Z" fill="#1b1b1b" stroke="#181818" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M31 72 C31 77, 33 81, 38 80 C40 79, 40 75, 39 72 Z" fill="#faf9f6" stroke="#181818" stroke-width="1.9"/>
+          </g>
+
+          <!-- Fluffy Body (Black saddle + White belly/chest ruff) -->
+          <path d="M31 54 C30 43, 42 38, 57 39 C70 39, 79 45, 79 56 C79 66, 70 70, 56 70 C41 70, 32 65, 31 54 Z"
+                fill="#1b1b1b" stroke="#181818" stroke-width="2.3" stroke-linejoin="round"/>
+          <!-- White Belly -->
+          <path d="M40 64 C47 70, 64 70, 72 64 C68 60, 45 60, 40 64 Z"
+                fill="#faf9f6" stroke="#181818" stroke-width="1.8" stroke-linejoin="round"/>
+
+          <!-- Front Leg (Far) -->
+          <g class="cat-leg cat-leg-front-far">
+            <path d="M71 58 L73 75 C74 78, 78 79, 80 77 L79 59 Z" fill="#eceae4" stroke="#181818" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Fluffy Long-Hair White Chest Ruff / Mane -->
+          <path d="M60 41 C65 40, 75 40, 81 44 L85 50 L80 53 L83 58 L76 59 L74 64 L68 60 L63 63 L61 57 L56 55 L60 49 Z"
+                fill="#faf9f6" stroke="#181818" stroke-width="2.1" stroke-linejoin="round"/>
+
+          <!-- Front Leg (Near - also used for paw-licking!) -->
+          <g class="cat-leg cat-leg-front-near">
+            <path d="M62 60 L61 77 C61 80, 65 81, 68 80 L70 77 L70 61 Z" fill="#faf9f6" stroke="#181818" stroke-width="2.1" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Head Group (for subtle head bob/tilt & grooming) -->
+          <g class="cat-head-group">
+            <!-- Left & Right Pointy Ears (Black with white inner tufts) -->
+            <path d="M63 26 L59 10 L72 19 Z" fill="#1b1b1b" stroke="#181818" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M63 22 L62 14 L69 20 Z" fill="#faf9f6"/>
+            <path d="M84 19 L94 9 L93 26 Z" fill="#1b1b1b" stroke="#181818" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M86 20 L91 14 L91 22 Z" fill="#faf9f6"/>
+
+            <!-- Fluffy Head Base (White cheeks/muzzle) -->
+            <path d="M60 32 C58 23, 66 17, 78 17 C90 17, 98 23, 97 33 C101 36, 100 41, 95 42 C91 46, 84 48, 77 48 C69 48, 62 45, 59 40 C55 39, 55 34, 60 32 Z"
+                  fill="#faf9f6" stroke="#181818" stroke-width="2.3" stroke-linejoin="round"/>
+
+            <!-- Black Tuxedo Cap / Mask over forehead & eyes -->
+            <path d="M60 32 C59 22, 67 17, 78 17 C89 17, 97 22, 97 32 C92 33, 87 30, 83 25 C81 28, 79 30, 77 27 C74 31, 67 34, 60 32 Z"
+                  fill="#1b1b1b" stroke="#181818" stroke-width="1.8" stroke-linejoin="round"/>
+
+            <!-- Open Eyes -->
+            <g class="cat-eyes-open">
+              <circle cx="71" cy="31" r="3.4" fill="#181818"/>
+              <circle cx="72" cy="29.8" r="1.2" fill="#ffffff"/>
+              <circle cx="87" cy="31" r="3.4" fill="#181818"/>
+              <circle cx="88" cy="29.8" r="1.2" fill="#ffffff"/>
+            </g>
+
+            <!-- Closed / Sleepy / Happy Eyes -->
+            <g class="cat-eyes-closed">
+              <path d="M67.5 31.5 Q71 28.5 74.5 31.5" stroke="#181818" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M83.5 31.5 Q87 28.5 90.5 31.5" stroke="#181818" stroke-width="2.1" stroke-linecap="round"/>
+            </g>
+
+            <!-- Cute Nose & Mouth -->
+            <path d="M77.5 35.5 L81.5 35.5 L79.5 38 Z" fill="#181818"/>
+            <path d="M75.5 40 Q77.5 42.2 79.5 39.5 Q81.5 42.2 83.5 40" stroke="#181818" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Pink Licking Tongue (visible during grooming) -->
+            <path class="cat-tongue" d="M77.2 40.5 C77 45.5, 82 45.5, 81.8 40.5 Z" fill="#f28b9f" stroke="#181818" stroke-width="1.4" stroke-linejoin="round"/>
+
+            <!-- Whiskers -->
+            <path d="M65 36 L52 34 M65 39 L52 40" stroke="#181818" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M93 36 L105 34 M93 39 L105 40" stroke="#181818" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 10. Leopard Gecko Super Snow Eclipse roaming the long bottom shelf -->
+    <div class="gecko-track" id="geckoTrack">
+      <div class="gecko-actor walking" id="geckoActor" title="Klik Leopard Gecko Super Snow Eclipse!">
+        <div class="gecko-bubble" id="geckoBubble">*mlem* ♥</div>
+        <div class="gecko-flip" id="geckoFlip">
+          <svg class="gecko-svg" id="geckoSvg" viewBox="0 0 120 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="gecko-leg gecko-leg-back">
+              <path d="M40 31 L33 41 M33 41 L29 42 M33 41 L33 44 M33 41 L37 43" stroke="#181818" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 31 L34 40" stroke="#f5f5f2" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <g class="gecko-leg gecko-leg-front">
+              <path d="M76 31 L82 41 M82 41 L78 43 M82 41 L83 44 M82 41 L87 42" stroke="#181818" stroke-width="3" stroke-linecap="round"/>
+              <path d="M76 31 L81 40" stroke="#f5f5f2" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <path d="M12 29 C18 22, 28 21, 38 24 C48 21, 66 20, 82 22 C93 20, 105 22, 111 27 C113 29, 110 33, 103 34 C94 35, 86 34, 78 34 C62 35, 46 34, 34 33 C23 34, 15 33, 12 29 Z"
+                  fill="#f6f6f3" stroke="#181818" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="20" cy="28" r="1.8" fill="#141414"/>
+            <circle cx="25" cy="26" r="2.2" fill="#141414"/>
+            <circle cx="28" cy="30" r="1.6" fill="#141414"/>
+            <circle cx="33" cy="27" r="2.1" fill="#141414"/>
+            <circle cx="43" cy="25" r="2.0" fill="#141414"/>
+            <circle cx="47" cy="29" r="1.7" fill="#141414"/>
+            <circle cx="52" cy="24" r="2.3" fill="#141414"/>
+            <circle cx="56" cy="29" r="1.8" fill="#141414"/>
+            <circle cx="61" cy="25" r="2.1" fill="#141414"/>
+            <circle cx="66" cy="29" r="1.9" fill="#141414"/>
+            <circle cx="71" cy="24" r="2.2" fill="#141414"/>
+            <circle cx="76" cy="28" r="1.7" fill="#141414"/>
+            <circle cx="82" cy="25" r="1.8" fill="#141414"/>
+            <circle cx="89" cy="24" r="1.5" fill="#141414"/>
+            <circle cx="94" cy="23" r="1.3" fill="#141414"/>
+            <circle cx="99" cy="26.5" r="3.4" fill="#090909"/>
+            <circle cx="100.2" cy="25.3" r="1.0" fill="#ffffff"/>
+            <path d="M104 31 Q107.5 31.5 110 29.5" stroke="#181818" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-shelf"></div>
+  </main>
+
+  <!-- Modal Buku Jurnal Harian -->
+  <div class="modal-backdrop" id="journalModal">
+    <div class="journal-modal">
+      <div class="journal-page">
+        <div class="widget-head">
+          <div class="widget-title" id="journalDateLabel">Jurnal Hari Ini</div>
+          <span class="pill-btn" id="journalStreakBadge">Tercatat: 1 hari</span>
+        </div>
+        <div style="font-size: 12px; font-weight: 800;">Mood hari ini:</div>
+        <div class="mood-row" id="moodRow">
+          <button class="mood-btn" data-mood="😄">😄</button>
+          <button class="mood-btn" data-mood="🙂">🙂</button>
+          <button class="mood-btn" data-mood="😐">😐</button>
+          <button class="mood-btn" data-mood="😴">😴</button>
+          <button class="mood-btn" data-mood="🔥">🔥</button>
+        </div>
+        <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">3 Hal yang Disyukuri Hari Ini:</div>
+        <input type="text" class="retro-input" id="gratitude1" placeholder="1. ..." />
+        <input type="text" class="retro-input" id="gratitude2" placeholder="2. ..." />
+        <input type="text" class="retro-input" id="gratitude3" placeholder="3. ..." />
+        <div style="font-size: 11px; font-weight: 700; color: #767570; margin-top: auto;">
+          Tersimpan otomatis. Klik "Export .md" untuk backup file lokal.
+        </div>
+      </div>
+
+      <div class="journal-page">
+        <div class="widget-head">
+          <div class="widget-title">Cerita Hari Ini</div>
+          <button class="pill-btn" id="closeJournalBtn">Tutup ✕</button>
+        </div>
+        <textarea class="journal-lines" id="journalBody" placeholder="Tulis progres skripsi, kerjaan klien, atau cerita hari ini..."></textarea>
+        <div class="journal-footer">
+          <span id="journalWordCount">0 kata</span>
+          <button class="pill-btn dark" id="exportJournalBtn">Export .md</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="calendar-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Personal files (do not push to GitHub)
+wallpaper/couple-retro.jpg
+wallpaper/calendar-data.js
+scripts/ical-url.txt
+todos.json
+
+# Backups & OS/runtime artifacts
+wallpaper/*.bak
+scripts/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
